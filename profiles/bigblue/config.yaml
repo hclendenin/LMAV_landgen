@@ -1,0 +1,7 @@
+executor: slurm
+jobs: 10
+use-envmodules: true
+default-resources:
+  slurm_partition: "acomputeq"
+  mem_mb: 48000
+  runtime: 240

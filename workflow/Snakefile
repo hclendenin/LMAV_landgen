@@ -1,0 +1,40 @@
+configfile: "config/config.yaml"
+
+BASE = config["base_dir"]
+
+rule all:
+    input:
+        expand(
+            f"{BASE}/radish_out/radish_mlpe_{{scale}}{{metric}}.rds",
+            metric=config["metrics"],
+            scale=config["scales"]
+        )
+
+rule fit_radish_model:
+    input:
+        points = config["points"],
+        fst = config["fst"],
+        rasters = expand(
+            f"{BASE}/fragstats_rasters/{{metric}}/{{metric}}_mn_{{scale}}_{{lc}}_NAcorrected.tif",
+            lc=config["landcovers"],
+            allow_missing=True
+        )
+    output:
+        fit = f"{BASE}/radish_out/radish_mlpe_{{scale}}{{metric}}.rds",
+        surface = f"{BASE}/radish_out/{{scale}}{{metric}}_surface.rds",
+        conductance = f"{BASE}/radish_out/{{scale}}{{metric}}_fitted_conductance.rds"
+    params:
+        landcovers = config["landcovers"]
+    log:
+        f"{BASE}/logs/radish_{{scale}}_{{metric}}.log"
+    envmodules:
+        "R/4.3.2/gcc.13.2.0",
+        "proj/9.3.1",
+        "geos",
+        "gdal"
+    threads: 4
+    resources:
+        mem_mb = 48000,   # Matches your original 4 CPUs * 12G = 48GB
+        runtime = 240
+    script:
+        "scripts/run_radish.R"
