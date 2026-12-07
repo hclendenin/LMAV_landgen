@@ -1,6 +1,12 @@
 # LMAV_landgen
 Landscape genetics analyses for LMAV bears
 
+Need to run the following to begin using snakemake pipeline: 
+
+module purge
+conda activate /project/hrclndnn/conda_envs/snakemake_env
+
+
 LMAV_landgen/
 ├── workflow/
 │   ├── Snakefile #Replaces .sh wrapper scripts
