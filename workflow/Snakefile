@@ -1,32 +1,29 @@
+import pandas as pd
+
 configfile: "config/config.yaml"
 
 BASE = config["base_dir"]
+MODELS = pd.read_csv("config/models.tsv", sep="\t").set_index("model_name")
+
+def get_model_rasters(wildcards):
+    raw_paths = MODELS.loc[wildcards.model, "rasters"].split(",")
+    return [f"{BASE}/{p.strip()}" for p in raw_paths]
 
 rule all:
     input:
-        expand(
-            f"{BASE}/radish_out/radish_mlpe_{{scale}}{{metric}}.rds",
-            metric=config["metrics"],
-            scale=config["scales"]
-        )
+        f"{BASE}/radish_out/model_comparison_summary.tsv"
 
 rule fit_radish_model:
     input:
-        points = config["points"],
-        fst = config["fst"],
-        rasters = expand(
-            f"{BASE}/fragstats_rasters/{{metric}}/{{metric}}_mn_{{scale}}_{{lc}}_NAcorrected.tif",
-            lc=config["landcovers"],
-            allow_missing=True
-        )
+        points = f"{BASE}/{config['points']}",
+        fst    = f"{BASE}/{config['fst']}",
+        rasters = get_model_rasters
     output:
-        fit = f"{BASE}/radish_out/radish_mlpe_{{scale}}{{metric}}.rds",
-        surface = f"{BASE}/radish_out/{{scale}}{{metric}}_surface.rds",
-        conductance = f"{BASE}/radish_out/{{scale}}{{metric}}_fitted_conductance.rds"
-    params:
-        landcovers = config["landcovers"]
+        fit         = f"{BASE}/radish_out/fits/{{model}}_mlpe.rds",
+        surface     = f"{BASE}/radish_out/surfaces/{{model}}_surface.rds",
+        conductance = f"{BASE}/radish_out/conductance/{{model}}_conductance.rds"
     log:
-        f"{BASE}/logs/radish_{{scale}}_{{metric}}.log"
+        f"{BASE}/logs/{{model}}.log"
     envmodules:
         "R/4.3.2/gcc.13.2.0",
         "proj/9.3.1",
@@ -34,7 +31,19 @@ rule fit_radish_model:
         "gdal"
     threads: 4
     resources:
-        mem_mb = 48000,   # Matches your original 4 CPUs * 12G = 48GB
+        mem_mb = 48000,
         runtime = 240
     script:
-        "scripts/run_radish.R"
+        "scripts/fit_radish.R"
+
+rule compile_results:
+    input:
+        fits = expand(f"{BASE}/radish_out/fits/{{model}}_mlpe.rds", model=MODELS.index)
+    output:
+        summary = f"{BASE}/radish_out/model_comparison_summary.tsv"
+    params:
+        model_names = list(MODELS.index)
+    envmodules:
+        "R/4.3.2/gcc.13.2.0"
+    script:
+        "scripts/compile_results.R"

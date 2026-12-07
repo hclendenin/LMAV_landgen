@@ -3,12 +3,15 @@ Landscape genetics analyses for LMAV bears
 
 LMAV_landgen/
 ├── workflow/
-│   ├── Snakefile # Replace all .sh wrapper scripts
+│   ├── Snakefile #Replaces .sh wrapper scripts
 │   └── scripts/
-│       └── run_radish.R # Single generalized R script
+│       └── fit_radish.R #Single generalized R script for any/all single or multi-raster radish model
+│       └── compile_results.R #Compares AIC/loglik across models
 ├── config/
-│   └── config.yaml # Lists metrics, scales, and landcovers
+│   └── config.yaml #Base paths, points, and FST matrix
+│   └── models.tsv #Every candidate model & its raster inputs
 ├── profiles/
 │   └── bigblue/
-│       └── config.yaml # BigBlue Slurm settings (partition, memory, CPUs)
-└── .gitignore # Ignores .snakemake/, logs/, and large .rds/.tif files
+│       └── config.yaml #BigBlue Slurm settings
+├── archive_2026/ #Old scripts
+└── .gitignore #Ignore .snakemake/, archive_2026/, logs/, & .rds/.tif files
