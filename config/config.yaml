@@ -1,0 +1,22 @@
+base_dir: "/project/hrclndnn/landgen"
+
+points: "/project/hrclndnn/landgen/LMAV_points_aea.rds"
+fst: "/project/hrclndnn/landgen/LMAV_fst.rds"
+
+metrics:
+  - shape
+  # - pland
+  # - clumpy
+
+scales:
+  - 5km
+  # - 1km
+  # - 10km
+
+landcovers:
+  - water
+  - dev
+  - forest
+  - herb
+  - crop
+  - wetland
