@@ -31,7 +31,7 @@ LMAV_landgen/
 
 
 Need to run the following to test snakemake pipeline:
-module purge
+#module purge
 conda activate /project/hrclndnn/conda_envs/snakemake_env
 
 Cheat sheet:
