@@ -51,7 +51,11 @@ fit_mlpe <- radish::radish(
   measurement_model = radish::mlpe
 )
 
-fitted_cond <- radish::conductance(surface, fit_mlpe, quantile = 0.95)
+if (model_name == "IBD_null") {
+  fitted_cond <- rast_stack
+} else {
+  fitted_cond <- radish::conductance(surface, fit_mlpe, quantile = 0.95)
+}
 
 saveRDS(fit_mlpe, get_arg("--fit")
 saveRDS(surface, get_arg("--surface") 

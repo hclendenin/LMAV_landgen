@@ -1,0 +1,17 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../../../project/hrclndnn/landgen"
+		},
+		{
+			"path": "../../../project/hrclndnn"
+		},
+		{
+			"path": "../scripts"
+		}
+	],
+	"settings": {}
+}
