@@ -9,11 +9,13 @@ LMAV_landgen/
 │   #close the tmux session completely after run: 
 │        tmux kill-session -t landgen
 │
-├── submit_pipeline.sh #SLURM job; has errors & not a recommended practice to  
-│   #submit via slurm, retaining just in case 
+├── submit_pipeline.sh #SLURM job; has errors & not a    
+│   #recommended practice to submit via slurm,
+│   #retaining just in case 
 │
 ├── workflow/
-│   ├── Snakefile #Replaces .sh wrapper scripts & store workflow rules
+│   ├── Snakefile #Replaces .sh wrapper scripts 
+│   │   #stores workflow rules
 │   └── scripts/
 │       └── fit_radish.R #Single generalized R script for all radish models
 │       └── compile_results.R #Compares AIC/loglik across models
@@ -24,10 +26,11 @@ LMAV_landgen/
 │   └── bigblue/
 │       └── config.yaml #BigBlue Slurm settings
 ├── archive_2026/ #Old scripts
-└── .gitignore #Ignore .snakemake/, archive_2026/, logs/, & .rds/.tif files
+└── .gitignore #Ignore .snakemake/, archive_2026/, logs/, 
+        #& .rds/.tif files
 
 
-Need to run the following to begin using snakemake pipeline:
+Need to run the following to test snakemake pipeline:
 module purge
 conda activate /project/hrclndnn/conda_envs/snakemake_env
 
