@@ -42,7 +42,6 @@ rule fit_radish_model:
         """
         set +u
         source ~/.bashrc
-        module load spack/0.21.0 
         module load R/4.3.2/gcc.13.2.0 
         module load proj/9.3.1 geos gdal
         set +u
@@ -73,7 +72,6 @@ rule compile_results:
         """
         set +u
         source ~/.bashrc
-        module load spack/0.21.0
         module load R/4.3.2/gcc.13.2.0 
         module load proj/9.3.1 geos gdal
         set +u
