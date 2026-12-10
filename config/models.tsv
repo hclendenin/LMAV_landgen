@@ -11,7 +11,4 @@ pland_50km	fragstats_rasters/50km/pland_50km_water_NAcorrected.tif,fragstats_ras
 clumpy_water_5km	fragstats_rasters/clumpy_5km_water_NAcorrected_fixed.tif
 clumpy_water_25km	fragstats_rasters/clumpy_25km_water_NAcorrected_fixed.tif
 clumpy_water_50km	fragstats_rasters/clumpy_50km_water_NAcorrected_fixed.tif
-#riparian_binary	fragstats_rasters/riparian_binary_500m.tif
-#riparian_dist	fragstats_rasters/dist_to_riparian.tif
-#update riparian models with paths to standardized raster cell sizes
 IBD_null	fragstats_rasters/shape/shape_mn_5km_water_NAcorrected.tif
