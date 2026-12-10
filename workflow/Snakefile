@@ -41,7 +41,7 @@ rule fit_radish_model:
     shell:
         """
         set +u
-        module load R/4.3.2/gcc.13.2.0 proj/9.3.1 geos gdal
+        module load spack/0.21.0 R/4.3.2/gcc.13.2.0 proj/9.3.1 geos gdal
         set +u
         Rscript workflow/scripts/fit_radish.R \
             --model {wildcards.model} \
@@ -69,7 +69,7 @@ rule compile_results:
     shell:
         """
         set +u
-        module load R/4.3.2/gcc.13.2.0
+        module load spack/0.21.0 R/4.3.2/gcc.13.2.0
         set +u
         Rscript workflow/scripts/compile_results.R \
             --fits "{input.fits}" \

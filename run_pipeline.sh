@@ -11,7 +11,6 @@ fi
 
 # Launch detached tmux session and run the pipeline inside it
 tmux new-session -d -s "$SESSION" "
-    module purge
     source ~/miniconda3/etc/profile.d/conda.sh
     conda activate /project/hrclndnn/conda_envs/snakemake_env
     cd /home/hrclndnn/LMAV_landgen
