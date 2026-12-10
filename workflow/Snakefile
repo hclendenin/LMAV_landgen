@@ -11,7 +11,9 @@ def get_model_rasters(wildcards):
 
 rule all:
     input:
-        f"{BASE}/radish_out/model_comparison_summary.tsv"
+        f"{BASE}/radish_out/model_comparison_summary.tsv",
+        f"{BASE}/radish_out/model_coefficients_summary.tsv"
+
 
 rule fit_radish_model:
     input:
@@ -24,28 +26,50 @@ rule fit_radish_model:
         conductance = f"{BASE}/radish_out/conductance/{{model}}_conductance.rds"
     log:
         f"{BASE}/logs/{{model}}.log"
-    envmodules:
-        "spack/0.21.0",
-        "R/4.3.2/gcc.13.2.0",
-        "proj/9.3.1",
-        "geos",
-        "gdal"
+    #envmodules:
+    #    "spack/0.21.0",
+    #    "R/4.3.2/gcc.13.2.0",
+    #    "proj/9.3.1",
+    #    "geos",
+    #    "gdal"
     threads: 4
     resources:
         mem_mb = 48000,
         runtime = 240
-    script:
-        "scripts/fit_radish.R"
+    #script:
+    #    "scripts/fit_radish.R"
+    shell:
+        """
+        module load R/4.3.2/gcc.13.2.0 proj/9.3.1 geos gdal
+        Rscript workflow/scripts/fit_radish.R \
+            --model {wildcards.model} \
+            --points {input.points} \
+            --fst {input.fst} \
+            --rasters "{input.rasters}" \
+            --fit {output.fit} \
+            --surface {output.surface} \
+            --conductance {output.conductance} > {log} 2>&1
+        """
 
 rule compile_results:
     input:
         fits = expand(f"{BASE}/radish_out/fits/{{model}}_mlpe.rds", model=MODELS.index)
     output:
-        summary = f"{BASE}/radish_out/model_comparison_summary.tsv"
+        summary = f"{BASE}/radish_out/model_comparison_summary.tsv",
+        coefs = f"{BASE}/radish_out/model_coefficients_summary.tsv"
     params:
         model_names = list(MODELS.index)
-    envmodules:
-        "spack/0.21.0",
-        "R/4.3.2/gcc.13.2.0"
-    script:
-        "scripts/compile_results.R"
+    #envmodules:
+    #    "spack/0.21.0",
+    #    "R/4.3.2/gcc.13.2.0"
+    #script:
+    #    "scripts/compile_results.R"
+    shell:
+        """
+        module load R/4.3.2/gcc.13.2.0
+        Rscript workflow/scripts/compile_results.R \
+            --fits "{input.fits}" \
+            --models "{params.model_names}" \
+            --summary {output.summary} \
+            --coefs {output.coefs}
+        """
