@@ -26,24 +26,19 @@ rule fit_radish_model:
         conductance = f"{BASE}/radish_out/conductance/{{model}}_conductance.rds"
     log:
         f"{BASE}/logs/{{model}}.log"
-    #envmodules:
-    #    "spack/0.21.0",
-    #    "R/4.3.2/gcc.13.2.0",
-    #    "proj/9.3.1",
-    #    "geos",
-    #    "gdal"
+
     threads: 4
     resources:
         mem_mb = 48000,
         runtime = 240
-    #script:
-    #    "scripts/fit_radish.R"
+
     shell:
         """
         set +u
-        source ~/.bashrc
         module load R/4.3.2/gcc.13.2.0 
-        module load proj/9.3.1 geos gdal
+        module load proj/9.3.1 
+        module load geos 
+        module load gdal
         set +u
         Rscript workflow/scripts/fit_radish.R \
             --model {wildcards.model} \
@@ -63,17 +58,14 @@ rule compile_results:
         coefs = f"{BASE}/radish_out/model_coefficients_summary.tsv"
     params:
         model_names = list(MODELS.index)
-    #envmodules:
-    #    "spack/0.21.0",
-    #    "R/4.3.2/gcc.13.2.0"
-    #script:
-    #    "scripts/compile_results.R"
+
     shell:
         """
         set +u
-        source ~/.bashrc
         module load R/4.3.2/gcc.13.2.0 
-        module load proj/9.3.1 geos gdal
+        module load proj/9.3.1 
+        module load geos 
+        module load gdal
         set +u
         Rscript workflow/scripts/compile_results.R \
             --fits "{input.fits}" \
