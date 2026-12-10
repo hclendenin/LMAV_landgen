@@ -1,6 +1,25 @@
 # LMAV_landgen
 Landscape genetics analyses for LMAV bears
 
+In /home/hrclndnn:
+LMAV_landgen/
+├── run_pipeline.sh #Wrapper script to start tmux & Snakemake from login node
+├── submit_pipeline.sh #SLURM job; has errors & not a recommended practice
+├── workflow/
+│   ├── Snakefile #Replaces .sh wrapper scripts & store workflow rules
+│   └── scripts/
+│       └── fit_radish.R #Single generalized R script for all radish models
+│       └── compile_results.R #Compares AIC/loglik across models
+├── config/
+│   └── config.yaml #Base paths, points, and FST matrix
+│   └── models.tsv #Every candidate model & its raster inputs
+├── profiles/
+│   └── bigblue/
+│       └── config.yaml #BigBlue Slurm settings
+├── archive_2026/ #Old scripts
+└── .gitignore #Ignore .snakemake/, archive_2026/, logs/, & .rds/.tif files
+
+
 Need to run the following to begin using snakemake pipeline:
 module purge
 conda activate /project/hrclndnn/conda_envs/snakemake_env
@@ -23,23 +42,6 @@ Per-Model Execution Logs (workflow/Snakefile line 24)
 Final Ranked AIC Summary Table (workflow/Snakefile line 40)
 
 (More details below)
-
-
-In /home/hrclndnn:
-LMAV_landgen/
-├── workflow/
-│   ├── Snakefile #Replaces .sh wrapper scripts
-│   └── scripts/
-│       └── fit_radish.R #Single generalized R script for any/all single or multi-raster radish model
-│       └── compile_results.R #Compares AIC/loglik across models
-├── config/
-│   └── config.yaml #Base paths, points, and FST matrix
-│   └── models.tsv #Every candidate model & its raster inputs
-├── profiles/
-│   └── bigblue/
-│       └── config.yaml #BigBlue Slurm settings
-├── archive_2026/ #Old scripts
-└── .gitignore #Ignore .snakemake/, archive_2026/, logs/, & .rds/.tif files
 
 
 
