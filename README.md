@@ -4,7 +4,13 @@ Landscape genetics analyses for LMAV bears
 In /home/hrclndnn:
 LMAV_landgen/
 ├── run_pipeline.sh #Wrapper script to start tmux & Snakemake from login node
-├── submit_pipeline.sh #SLURM job; has errors & not a recommended practice
+│   #launch the pipeline with ./run_pipelin.sh
+│   #check live progress with tmux attach -t landgen
+│   #close the tmux session completely after run: tmux kill-session -t landgen
+│
+├── submit_pipeline.sh #SLURM job; has errors & not a recommended practice to  
+│   #submit via slurm, retaining just in case 
+│
 ├── workflow/
 │   ├── Snakefile #Replaces .sh wrapper scripts & store workflow rules
 │   └── scripts/
