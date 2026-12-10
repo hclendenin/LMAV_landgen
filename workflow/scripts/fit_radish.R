@@ -57,6 +57,6 @@ if (model_name == "IBD_null") {
   fitted_cond <- radish::conductance(surface, fit_mlpe, quantile = 0.95)
 }
 
-saveRDS(fit_mlpe, get_arg("--fit")
-saveRDS(surface, get_arg("--surface") 
-saveRDS(fitted_cond, get_arg(--conductance")
+saveRDS(fit_mlpe, get_arg("--fit"))
+saveRDS(surface, get_arg("--surface")) 
+saveRDS(fitted_cond, get_arg(--conductance"))
