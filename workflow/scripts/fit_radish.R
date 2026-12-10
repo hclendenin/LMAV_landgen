@@ -4,26 +4,21 @@ library(terra)
 library(sp)
 
 # Load points & Fst matrix
-points <- readRDS(snakemake@input[["points"]])
+args <- commandArgs(trailingOnly = TRUE)
+get_arg <- function(flag) args[which(args == flag) +1]
+
+model_name <- get_arg("--model")
+points <- readRDS(get_arg("--points"))
 rownames(points@coords) <- seq_len(nrow(points@coords))
 colnames(points@coords) <- c("Easting", "Northing")
 
-fst <- as.matrix(readRDS(snakemake@input[["fst"]]))
+fst <- as.matrix(readRDS(get_arg("--fst")))
 rownames(fst) <- seq_len(nrow(fst))
 colnames(fst) <- seq_len(ncol(fst))
 
-# Load rasters & clean layer names from filenames
-raster_files <- unlist(snakemake@input[["rasters"]])
-#layer_names  <- gsub("_NAcorrected\\.tif$|\\.tif$", "", basename(raster_files))
-#layer_names  <- make.names(layer_names)
+raster_files <- strsplit(get_arg("--rasters"), " ")[[1]]
 
-#rast_stack <- raster::stack(raster_files)
-#rast_stack <- raster::scale(rast_stack)
-#rast_stack <- raster::stack(rast_stack)
-#names(rast_stack) <- layer_names
-
-
-if (snakemake@wildcards[["model"]] == "IBD_null") {
+if (model_name == "IBD_null") {
    rast_base <- raster::raster(raster_files[1])
    raster::values(rast_base) <- ifelse(is.na(raster::values(rast_base)), NA, 1)
    rast_stack <- raster::stack(rast_base)
@@ -58,6 +53,6 @@ fit_mlpe <- radish::radish(
 
 fitted_cond <- radish::conductance(surface, fit_mlpe, quantile = 0.95)
 
-saveRDS(fit_mlpe,    snakemake@output[["fit"]])
-saveRDS(surface,     snakemake@output[["surface"]])
-saveRDS(fitted_cond, snakemake@output[["conductance"]])
+saveRDS(fit_mlpe, get_arg("--fit")
+saveRDS(surface, get_arg("--surface") 
+saveRDS(fitted_cond, get_arg(--conductance")

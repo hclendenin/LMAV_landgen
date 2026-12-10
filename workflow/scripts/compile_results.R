@@ -1,7 +1,10 @@
 library(radish)
 
-fit_files   <- unlist(snakemake@input[["fits"]])
-model_names <- unlist(snakemake@params[["model_names"]])
+args <- commandArgs(trailingOnly = TRUE)
+get_arg <- function(flag) args[which(args == flag) +1] 
+
+fit_files <- strsplit(get_arg("--fits"), " ")[[1]]
+model_names <- strsplit(get_arg("--models"), " ")[[1]]
 
 model_rows <- list()
 coef_rows <- list()
@@ -42,17 +45,6 @@ for (i in seq_along(fit_files)) {
   }
 }
 
-#results_list <- lapply(seq_along(fit_files), function(i) {
-#  fit <- readRDS(fit_files[i])
-#  data.frame(
-#    model_name = model_names[i],
-#    logLik     = as.numeric(logLik(fit)),
-#    AIC        = AIC(fit),
-#    df         = attr(logLik(fit), "df"),
-#    stringsAsFactors = FALSE
-#  )
-#})
-
 #summary_df <- do.call(rbind, results_list)
 summary_df <- do.call(rbind, model_rows)
 summary_df <- summary_df[order(summary_df$AICc), ]
@@ -62,16 +54,16 @@ summary_df$AICc_weight <- rel_lik / sum(rel_lik)
 
 write.table(
   summary_df,
-  file      = snakemake@output[["summary"]],
-  sep       = "\t",
+  file = get_arg("--summary"),
+  sep = "\t",
   row.names = FALSE,
-  quote     = FALSE
+  quote = FALSE
 )
 
 coef_df <- do.call(rbind, coef_rows)
 write.table(
   coef_df,
-  file = snakemake@output[["coefs"]],
+  file = get_arg("--coefs"),
   sep = "\t", 
   row.names = FALSE, 
   quote = FALSE
