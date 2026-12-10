@@ -3,7 +3,7 @@ import pandas as pd
 configfile: "config/config.yaml"
 
 BASE = config["base_dir"]
-MODELS = pd.read_csv("config/models.tsv", sep="\t").set_index("model_name")
+MODELS = pd.read_csv("config/models.tsv", sep="\t", comment="#").set_index("model_name")
 
 def get_model_rasters(wildcards):
     raw_paths = MODELS.loc[wildcards.model, "rasters"].split(",")
