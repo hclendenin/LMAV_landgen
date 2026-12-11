@@ -35,6 +35,7 @@ rule fit_radish_model:
     shell:
         """
         set +u
+        module load spack/0.21.0
         module load R/4.3.2/gcc.13.2.0 
  #       module load proj/9.3.1 
         module load geos 
@@ -62,6 +63,7 @@ rule compile_results:
     shell:
         """
         set +u
+        module load spack/0.21.0
         module load R/4.3.2/gcc.13.2.0 
  #       module load proj/9.3.1 
         module load geos 
